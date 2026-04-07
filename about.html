@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium About Us Section - Compact</title>
+    <link href="style.css" rel="stylesheet">
+    <link href="footer.css" rel="stylesheet">
+    <link href="header.css" rel="stylesheet">
+    <link href="about.css" rel="stylesheet">
+</head>
+<body style="padding-top: 150px;">
+    <!-- Premium Header Component -->
+    <header class="premium-header" id="mainHeader">
+        
+        <!-- Branding (Matching Footer) -->
+        <a href="#" class="header-logo" id="headerLogo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#26E5FF;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#B026FF;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M20 20 V80 H80 C90 80 95 70 95 60 C95 50 90 40 80 40 H50" fill="none" stroke="url(#headerGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M50 80 H85 M20 40 H80" fill="none" stroke="url(#headerGrad)" stroke-width="12" stroke-linecap="round"/>
+            </svg>
+            <div class="logo-text">DIGI<span>LANGUA</span></div>
+        </a>
+
+        <div class="header-actions">
+            <!-- Dropdown Sign In Button -->
+            <div class="dropdown-container" id="loginDropdown">
+                <a href="#" class="sign-in-btn" id="loginToggleBtn">
+                    <span class="btn-text"><span class="hide-mobile">STUDENT </span>SIGN IN</span>
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </a>
+                
+                <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item">TEACHER LOGIN</a>
+                    <a href="#" class="dropdown-item">STUDENT LOGIN</a>
+                </div>
+            </div>
+
+            <!-- Hamburger Button (Visible on all sizes) -->
+            <div class="hamburger-btn" id="hamburgerBtn">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Off-Canvas Menu & Overlay -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <nav class="side-menu" id="sideMenu">
+        <!-- Sidebar Custom Big Logo -->
+        <a href="#" class="sidebar-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="sidebarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#26E5FF;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#B026FF;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M20 20 V80 H80 C90 80 95 70 95 60 C95 50 90 40 80 40 H50" fill="none" stroke="url(#sidebarGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M50 80 H85 M20 40 H80" fill="none" stroke="url(#sidebarGrad)" stroke-width="12" stroke-linecap="round"/>
+            </svg>
+            <div class="logo-text">DIGI<span>LANGUA</span></div>
+        </a>
+
+<a href="./index.html" class="side-menu-link">Home</a> 
+       <a href="./about.html" class="side-menu-link">About Us</a>
+        <a href="./pricing.html" class="side-menu-link">Pricing Plans</a>
+        <a href="./reviews.html" class="side-menu-link">Reviews</a>
+        <a href="#" class="side-menu-link">Register for a free Trial</a>
+    </nav>
+    <section class="premium-about-section">
+        
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+
+        <div class="about-container">
+            
+            <div class="section-header">
+                <h2 class="section-title">Books Written By World Language Teachers</h2>
+                <p class="section-subtitle">Theresa Marrama & Jennifer Degenhardt are both world language teachers who use their stories with their very own students!</p>
+            </div>
+
+            <!-- Profile 1 -->
+            <div class="profile-card">
+                <div class="image-wrapper">
+                    <div class="image-glow-backdrop"></div>
+                    <!-- <img src="https://via.placeholder.com/350/100520/26E5FF?text=Theresa+Marrama" alt="Theresa Marrama" class="profile-image"> -->
+                </div>
+                
+                <div class="content-wrapper">
+                    <h3 class="profile-name">Theresa Marrama</h3>
+                    <p class="profile-role">Co-Founder & Author</p>
+                    <p class="profile-bio">
+                        Theresa is a passionate world language teacher and author dedicated to creating engaging, comprehensible input for students. Her stories are designed to build confidence, spark curiosity, and make language acquisition a natural, enjoyable process for learners of all levels. By bringing authentic themes and relatable characters to the classroom, Theresa ensures that reading becomes a joy rather than a chore.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Profile 2 -->
+            <div class="profile-card reverse">
+                <div class="image-wrapper">
+                    <div class="image-glow-backdrop"></div>
+                    <!-- <img src="https://via.placeholder.com/350/100520/FF26A5?text=Jennifer+Degenhardt" alt="Jennifer Degenhardt" class="profile-image"> -->
+                </div>
+                
+                <div class="content-wrapper">
+                    <h3 class="profile-name">Jennifer Degenhardt</h3>
+                    <p class="profile-role">Co-Founder & Author</p>
+                    <p class="profile-bio">
+                        Jennifer Degenhardt, B.A., M.Ed., taught middle and high school Spanish for 24 years. She began writing when students in her classes were not "buying in" to the traditional textbook lessons. With the first story she wrote, Jennifer found that her students were more engaged, both with the language and in class in general. While her books highlight cultural, social, economic, and political themes necessary for continued conversation, they are ultimately about identity and finding one's place.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Action Buttons -->
+            <div class="action-footer">
+                <a href="#" class="btn-premium">
+                    <span style="display: block;">7 DAY FREE</span>
+                    <span style="display: block;">TRIAL</span>
+                </a>
+                <a href="#" class="btn-premium btn-glass">
+                    <span style="display: block; line-height: 24px;">ABOUT US</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+    <footer class="premium-footer">
+        <div class="footer-container">
+            
+            <!-- Column 1: Branding -->
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">
+                    <!-- SVG Logo matching the header orb -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#26E5FF;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#B026FF;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M20 20 V80 H80 C90 80 95 70 95 60 C95 50 90 40 80 40 H50" fill="none" stroke="url(#footerGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M50 80 H85 M20 40 H80" fill="none" stroke="url(#footerGrad)" stroke-width="12" stroke-linecap="round"/>
+                    </svg>
+                    <div class="logo-text">DIGI<span>LANGUA</span></div>
+                </a>
+                <p class="brand-desc">
+                    The all-in-one digital library for language learners. Helping students read with confidence in Spanish, French, German, Italian & English.
+                </p>
+                
+                <div class="social-icons">
+                    <!-- Facebook -->
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <!-- Twitter / X -->
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-links-col">
+                <h4 class="footer-col-title">Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Our Digital Library</a></li>
+                    <li><a href="#" class="footer-link">How It Works</a></li>
+                    <li><a href="#" class="footer-link">Pricing Plans</a></li>
+                    <li><a href="#" class="footer-link">Meet the Authors</a></li>
+                    <li><a href="#" class="footer-link">Success Stories</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Resources -->
+            <div class="footer-links-col">
+                <h4 class="footer-col-title">Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Teacher Portal</a></li>
+                    <li><a href="#" class="footer-link">Student Login</a></li>
+                    <li><a href="#" class="footer-link">Help Center & FAQ</a></li>
+                    <li><a href="#" class="footer-link">Purchase Orders</a></li>
+                    <li><a href="#" class="footer-link">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Newsletter -->
+            <div class="footer-newsletter">
+                <h4 class="footer-col-title">Stay Updated</h4>
+                <p class="newsletter-desc">Subscribe to our newsletter for the latest book releases, teaching tips, and special offers.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="newsletter-btn">JOIN</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Copyright / Legal -->
+        <div class="footer-bottom">
+            <div class="copyright">
+                &copy; 2026 DigiLangua. All rights reserved.
+            </div>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

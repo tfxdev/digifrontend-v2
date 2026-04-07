@@ -1,0 +1,352 @@
+.premium-pricing-section {
+    --bg-color: #220b41;
+    --text-white: #ffffff;
+    --btn-bg: #f9f6ff;
+    --btn-text: #3f1175;
+    --table-dark: #000000;
+    --table-left: #d9b8ff;
+    --table-right: #f4edff;
+    background-color: var(--bg-color);
+    color: var(--text-white);
+    padding: 80px 20px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    align-items: center;
+}
+
+.premium-pricing-section * {
+    box-sizing: border-box;
+}
+
+.premium-pricing-section .pricing-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+/* --- Header --- */
+.premium-pricing-section .pricing-header {
+    text-align: center;
+}
+
+.premium-pricing-section .pricing-header h2 {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    letter-spacing: 0.5px;
+}
+
+.premium-pricing-section .pricing-header p {
+    font-size: 20px;
+    margin: 0;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Main 3-Column Layout --- */
+.premium-pricing-section .pricing-body {
+    display: grid;
+    grid-template-columns: 250px 1fr 320px;
+    gap: 40px;
+    align-items: center;
+}
+
+/* --- Left: Action Buttons --- */
+.premium-pricing-section .pricing-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.premium-pricing-section .action-btn {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    text-decoration: none;
+    text-align: center;
+    padding: 16px 20px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 2px solid transparent;
+}
+
+.premium-pricing-section .action-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(217, 184, 255, 0.5);
+    border-color: #d9b8ff;
+}
+
+/* --- Middle: Pricing Table --- */
+.premium-pricing-section .pricing-table {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 4px solid #ffffff;
+    /* Gives the thick border look */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    /* Creates the grid lines */
+}
+
+.premium-pricing-section .table-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4px;
+    /* Inner grid lines */
+}
+
+.premium-pricing-section .table-cell {
+    padding: 20px 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--table-dark);
+}
+
+/* Header Row */
+.premium-pricing-section .table-header .table-cell {
+    background-color: var(--table-dark);
+    color: var(--text-white);
+    font-size: 18px;
+    text-transform: capitalize;
+}
+
+/* Data Rows */
+.premium-pricing-section .col-left {
+    background-color: var(--table-left);
+}
+
+.premium-pricing-section .col-right {
+    background-color: var(--table-right);
+}
+
+.premium-pricing-section .save-text {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 4px;
+    color: #555;
+}
+
+/* --- Right: Features & Save --- */
+.premium-pricing-section .pricing-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.premium-pricing-section .features-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.premium-pricing-section .features-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.premium-pricing-section .features-included {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 10px 0 5px 0;
+}
+
+.premium-pricing-section .feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.premium-pricing-section .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.premium-pricing-section .feature-list svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-top: 2px;
+}
+
+.premium-pricing-section .trial-btn {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    text-decoration: none;
+    text-align: center;
+    padding: 18px 30px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    align-self: flex-start;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s;
+}
+
+.premium-pricing-section .trial-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+    background-color: #ffffff;
+}
+
+/* --- Footer --- */
+.premium-pricing-section .pricing-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 20px;
+    position: relative;
+}
+
+.premium-pricing-section .footer-text {
+    text-align: center;
+    flex: 1;
+}
+
+.premium-pricing-section .footer-text h4 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+}
+
+.premium-pricing-section .footer-text p {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.premium-pricing-section .social-icons {
+    display: flex;
+    gap: 15px;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+
+.premium-pricing-section .social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.premium-pricing-section .social-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.premium-pricing-section .social-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .premium-pricing-section .pricing-body {
+        grid-template-columns: 1fr;
+        /* Stack into 1 column */
+        gap: 50px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Reorder for mobile: Table first, then features, then buttons */
+    .premium-pricing-section .pricing-table {
+        order: 1;
+    }
+
+    .premium-pricing-section .pricing-features {
+        order: 2;
+        align-items: center;
+        text-align: center;
+    }
+
+    .premium-pricing-section .pricing-actions {
+        order: 3;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .premium-pricing-section .trial-btn {
+        align-self: center;
+    }
+
+    .premium-pricing-section .feature-list li {
+        align-items: center;
+        justify-content: center;
+    }
+
+    .premium-pricing-section .pricing-footer {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .premium-pricing-section .social-icons {
+        position: relative;
+    }
+}
+
+@media (max-width: 600px) {
+    .premium-pricing-section .pricing-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .premium-pricing-section .action-btn {
+        width: 100%;
+    }
+
+    .premium-pricing-section .footer-text h4 {
+        font-size: 18px;
+    }
+
+    .premium-pricing-section .footer-text p {
+        font-size: 15px;
+    }
+
+    .premium-pricing-section .table-cell {
+        font-size: 16px;
+        padding: 15px 10px;
+    }
+}

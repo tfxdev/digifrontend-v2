@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Readers Section</title>
+    <style>
+        /* Base setup for the preview environment */
+        body {
+            margin: 0;
+            background-color: #05020a; /* Deep aurora dark background */
+            font-family: 'Canva Sans', 'Inter', sans-serif; 
+        }
+
+        /* ==========================================================================
+           ISOLATED READERS SECTION STYLES
+           ========================================================================== */
+        
+        .premium-readers-section {
+            --bg-color: transparent;
+            --text-white: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.85);
+            --accent-pink: #FF26A5;
+            --accent-purple: #B026FF;
+            --accent-cyan: #26E5FF;
+            
+            position: relative;
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            padding: 100px 5%;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .premium-readers-section * {
+            box-sizing: border-box;
+        }
+
+        /* --- Ambient Aurora Orbs (New Addition for Depth) --- */
+        .premium-readers-section .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 15s infinite alternate ease-in-out;
+        }
+
+        .premium-readers-section .orb-1 {
+            top: 20%; left: -5%; width: 450px; height: 450px;
+            background: rgba(38, 229, 255, 0.25);
+        }
+
+        .premium-readers-section .orb-2 {
+            bottom: 5%; right: 5%; width: 550px; height: 550px;
+            background: rgba(176, 38, 255, 0.25);
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -30px) scale(1.15); }
+        }
+
+        .premium-readers-section .readers-container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            z-index: 1;
+        }
+
+        /* --- Section Header --- */
+        .premium-readers-section .section-header {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .premium-readers-section .section-title {
+            font-size: 42px; /* Slightly larger for impact */
+            font-weight: 800;
+            margin: 0 0 15px 0;
+            line-height: 1.25;
+            color: var(--text-white);
+        }
+
+        .premium-readers-section .section-title span {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(176, 38, 255, 0.4); /* New subtle glow */
+        }
+
+        .premium-readers-section .section-subtitle {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* --- Main Grid Layout --- */
+        .premium-readers-section .readers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr; /* Tablet column vs Panel column */
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* --- Left: Tablet Mockup --- */
+        .premium-readers-section .tablet-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px; /* Enhanced perspective */
+        }
+
+        .premium-readers-section .tablet-mockup {
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 3 / 4.2;
+            background: linear-gradient(135deg, #222, #0a0a0a);
+            border-radius: 28px; /* Slightly smoother corners */
+            padding: 14px; /* Bezel */
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.9), 
+                inset 0 0 0 1px rgba(255,255,255,0.15),
+                -15px 15px 40px rgba(38, 229, 255, 0.15); /* Cyan ambient glow */
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease;
+        }
+
+        .premium-readers-section .tablet-mockup:hover {
+            transform: translateY(-12px) rotateY(6deg) rotateX(4deg);
+            box-shadow: 
+                0 40px 70px rgba(0,0,0,0.95), 
+                inset 0 0 0 1px rgba(255,255,255,0.2),
+                -20px 20px 50px rgba(38, 229, 255, 0.25);
+        }
+
+        /* Tablet Camera Dot */
+        .premium-readers-section .tablet-mockup::before {
+            content: '';
+            position: absolute;
+            top: 7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #111;
+            border-radius: 50%;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .premium-readers-section .tablet-screen {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* New Realistic Glass Glare */
+        .premium-readers-section .tablet-screen::after,
+        .premium-readers-section .laptop-screen::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 45%);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .premium-readers-section .tablet-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 3s ease; /* Slow zoom on hover */
+        }
+        
+        .premium-readers-section .tablet-mockup:hover .tablet-screen img {
+            transform: scale(1.05);
+        }
+
+        /* --- Right: Glass Content Panel --- */
+        .premium-readers-section .content-panel {
+            background: rgba(15, 6, 30, 0.55); /* Slightly darker for better contrast */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            padding: 55px;
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.6), 
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                inset 0 -10px 30px rgba(176, 38, 255, 0.1); /* Inner purple glow */
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Features List */
+        .premium-readers-section .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 45px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .premium-readers-section .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-white);
+            line-height: 1.5;
+            letter-spacing: 0.3px;
+        }
+
+        /* Custom Glowing Orb Icon */
+        .premium-readers-section .feature-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            background: radial-gradient(circle at top left, rgba(38, 229, 255, 0.15), rgba(176, 38, 255, 0.25));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(38, 229, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .premium-readers-section .feature-item:hover .feature-icon-wrapper {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(38, 229, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .premium-readers-section .feature-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 150%; height: 150%;
+            background: conic-gradient(from 0deg, transparent, var(--accent-cyan), var(--accent-purple), transparent);
+            animation: spin 5s linear infinite; /* Slowed down slightly for elegance */
+            opacity: 0.6;
+        }
+
+        .premium-readers-section .feature-icon-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: #0d041a; /* Dark core */
+            border-radius: 50%;
+        }
+
+        .premium-readers-section .feature-icon-wrapper svg {
+            width: 22px; height: 22px;
+            fill: none; stroke: url(#iconGrad); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+            position: relative; z-index: 1;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Premium CTA Button */
+        .premium-readers-section .btn-premium {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6c0eb3 0%, #3a0066 100%);
+            border: 1px solid rgba(168, 92, 240, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            padding: 14px 40px;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            text-align: center;
+            line-height: 1.4;
+            box-shadow: 0 10px 30px rgba(75, 0, 110, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .premium-readers-section .btn-premium::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: skewX(-20deg); transition: 0.6s;
+        }
+
+        .premium-readers-section .btn-premium:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(108, 14, 179, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.8);
+            background: linear-gradient(135deg, #7c15c9 0%, #4a0082 100%);
+        }
+
+        .premium-readers-section .btn-premium:hover::before { left: 150%; }
+
+        /* --- Floating Laptop Mockup (Overlapping right edge) --- */
+        .premium-readers-section .laptop-mockup-wrapper {
+            position: absolute;
+            bottom: -70px;
+            right: -70px;
+            width: 360px; /* Slightly larger */
+            z-index: 3;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .premium-readers-section .content-panel:hover .laptop-mockup-wrapper {
+            transform: translateY(-12px) scale(1.03);
+        }
+
+        .premium-readers-section .laptop-screen {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #000;
+            border: 8px solid #1a1a1a;
+            border-bottom: 12px solid #1a1a1a;
+            border-radius: 12px 12px 0 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                inset 0 0 0 1px rgba(255,255,255,0.1),
+                0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        .premium-readers-section .laptop-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .premium-readers-section .laptop-base {
+            width: 112%;
+            height: 16px;
+            background: linear-gradient(to bottom, #a9a9a9 0%, #444 100%);
+            border-radius: 0 0 16px 16px;
+            margin-left: -6%;
+            position: relative;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.9);
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Laptop Trackpad indent */
+        .premium-readers-section .laptop-base::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 20%; height: 6px;
+            background: #555;
+            border-radius: 0 0 6px 6px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1100px) {
+            .premium-readers-section .laptop-mockup-wrapper {
+                width: 280px;
+                right: -30px;
+                bottom: -50px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .premium-readers-section .section-title { font-size: 34px; }
+            .premium-readers-section .section-subtitle { font-size: 20px; }
+            
+            .premium-readers-section .readers-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .premium-readers-section .tablet-mockup {
+                max-width: 400px;
+            }
+
+            /* On mobile, stack the laptop neatly inside/below the panel instead of breaking out */
+            .premium-readers-section .laptop-mockup-wrapper {
+                position: relative;
+                bottom: auto; right: auto;
+                margin: 40px auto 0 auto;
+                width: 85%;
+                max-width: 380px;
+            }
+
+            .premium-readers-section .content-panel {
+                padding: 45px 30px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .premium-readers-section .feature-item {
+                text-align: left; /* Keep features left aligned for readability */
+            }
+        }
+
+        @media (max-width: 600px) {
+            .premium-readers-section { padding: 60px 5%; }
+            .premium-readers-section .section-title { font-size: 28px; }
+            .premium-readers-section .section-subtitle { font-size: 16px; }
+            .premium-readers-section .feature-item { font-size: 15px; gap: 15px; }
+            .premium-readers-section .feature-icon-wrapper { width: 40px; height: 40px; }
+            .premium-readers-section .feature-icon-wrapper svg { width: 18px; height: 18px; }
+            .premium-readers-section .laptop-mockup-wrapper { width: 100%; }
+            .premium-readers-section .content-panel { padding: 35px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+
+
+</body>
+</html>

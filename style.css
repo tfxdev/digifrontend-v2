@@ -1,6 +1,6 @@
 @font-face {
     font-family: Canva Sans;
-    src: url(./canva-sans-regular.otf);
+    src: url(./font/CanvaSans-VF.woff);
 }
 
 * {
@@ -17,7 +17,7 @@ body {
 }
 
 .inner-container {
-    max-width: 1400px;
+    max-width: 1200px;
     margin: 0 auto;
     width: 100%;
 }
@@ -31,36 +31,262 @@ body {
     min-height: 75vh;
 }
 
-.button {
-    background: #55007a;
-    color: #fff;
-    padding: 30px 17px;
-    border-radius: 43px;
-    border: 4px solid #340c71;
-    box-shadow: 1px 0px 15px -1px inset #491398;
-    font-weight: 800;
-    text-transform: uppercase;
-    width: 200px;
-    height: 73px;
-    display: flex;
+.mt-100{
+    margin-top: 100px;
+}
+
+        /* --- CTA Banner Container --- */
+        .cta-banner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #16062b 0%, #080112 100%);
+            border-radius: 24px;
+            padding: 45px 60px;
+            max-width: 100%;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            z-index: 1;
+            gap: 40px;
+        }
+
+        /* Gradient Border matching the Testimonial Card */
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 24px;
+            padding: 1.5px;
+            background: linear-gradient(to right, #c276f2 0%, rgba(194, 118, 242, 0.2) 50%, transparent 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Subtle glow blob in the background of the banner */
+        .cta-banner::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -10%;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(194, 118, 242, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- Text Content --- */
+        .cta-content {
+            flex: 1;
+        }
+
+        .cta-title {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-title span {
+            color: #c276f2; /* Accent pink/purple */
+        }
+
+        .cta-description {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 0;
+            max-width: 500px;
+        }
+        .cta-action {
+            flex-shrink: 0;
+        }
+
+        /* --- Responsive Design for Mobile --- */
+        @media (max-width: 768px) {
+            .cta-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 30px;
+                gap: 30px;
+            }
+            
+            .cta-banner::before {
+                background: linear-gradient(to bottom, #c276f2 0%, rgba(194, 118, 242, 0.2) 50%, transparent 100%);
+            }
+
+            .cta-title {
+                font-size: 28px;
+            }
+
+            .cta-description {
+                margin: 0 auto;
+            }
+        }
+
+        /* Container to manage the width of the line */
+        .divider-wrapper {
+            width: 100%;
+            max-width: 1000px; /* Adjust this to match your inner-container */
+            padding: 40px 0px; /* Spacing above and below the line */
+            display: flex;
+        }
+
+        /* Alignment modifiers */
+        .align-left {
+            justify-content: flex-start;
+        }
+
+        .align-right {
+            justify-content: flex-end;
+        }
+
+        /* --- The Animated Lines Base Styles --- */
+        .animated-line-left, .animated-line-right {
+            height: 1.5px;
+            width: 45%; /* Spans slightly less than half the container */
+            
+            /* The glow effect */
+            box-shadow: 
+                0 0 8px rgba(194, 118, 242, 0.6), 
+                0 0 15px rgba(194, 118, 242, 0.3);
+            
+            /* Initial hidden state */
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        /* Left-anchored line: Solid left, fades right */
+        .animated-line-left {
+            background: linear-gradient(90deg, #c276f2 0%, rgba(194, 118, 242, 0.3) 60%, transparent 100%);
+            transform-origin: left center;
+        }
+
+        /* Right-anchored line: Solid right, fades left */
+        .animated-line-right {
+            background: linear-gradient(270deg, #c276f2 0%, rgba(194, 118, 242, 0.3) 60%, transparent 100%);
+            transform-origin: right center;
+        }
+
+        /* The Animation Class added by JavaScript */
+        .animate {
+            animation: drawLine 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: 0.1s; /* Short delay for smoother effect when scrolling */
+        }
+
+        /* The Keyframe Animation */
+        @keyframes drawLine {
+            0% {
+                transform: scaleX(0);
+                opacity: 0;
+            }
+            1% {
+                opacity: 1; /* Instantly become visible as it starts drawing */
+            }
+            100% {
+                transform: scaleX(1);
+                opacity: 1;
+            }
+        }
+        
+        /* Spacer classes just to demonstrate the scroll effect */
+        .scroll-spacer {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+
+
+.h-logo-div {
+    height: 150px;
+}
+
+img.header-logo {
+    height: 100%;
+}
+
+
+
+/* The Premium Button Component */
+.btn {
+    display: inline-flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-size: 20px;
-    text-align: center;
+    background: linear-gradient(135deg, #5c0a8a 0%, #3a005c 100%);
+    /* Crisp border with a subtle top highlight to match the image's lighting */
+    border: 1px solid rgba(168, 92, 240, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50px;
+    padding: 12px 32px;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 1.2px;
     text-decoration: none;
+    text-align: center;
+    line-height: 1.4;
+    box-shadow: 0 8px 25px rgba(75, 0, 110, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    min-width: 180px;
+    font-weight: bolder;
+}
+
+/* Shine sweep animation on hover */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(108, 14, 179, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn:hover::before {
+    left: 150%;
+}
+
+/* Force 2-line structure perfectly centered */
+.btn .text-line {
+    display: block;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.btn-buy-now {
+    font-size: 27px;
 }
 
 h2 {
     font-size: 50px;
+    line-height: 53px;
+    margin: 14px 0;
 }
 
 h3 {
     font-size: 31px;
 }
-
-a.button .a7-day-button {
-    font-size: 17px;
+.hilili{
+    margin-bottom: -3px;
 }
+
 
 .fixed-header-menu {
     position: fixed;
@@ -85,7 +311,7 @@ a.button .a7-day-button {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: radial-gradient(#000000, #000000ab);
+    background: radial-gradient(#000000f2, #000000de);s
     z-index: 0;
 }
 
@@ -103,45 +329,18 @@ a.button .a7-day-button {
     align-items: center;
     align-content: center;
     gap: 25px;
+    padding: 15px;
 }
-
-/* Section Two */
-span.DigitalOne1 {
-    color: red;
+img.hero-logo-image {
+    max-height: 414px;
 }
-
-.section-2 {
-    padding: 50px;
+h1.main-heading-text {
+    margin-top: -88px;
+    margin-bottom: 25px;
 }
-
-.section-2-desc {
-    display: grid;
-    grid-template-columns: 32% auto;
-    grid-gap: 30px;
-    align-content: start;
-    margin: 50px auto;
-}
-
-img.section-2-tab {
-    height: 590px;
-    object-fit: contain;
-    width: 100%;
-}
-
-.features-list {
-    padding: 50px 84px;
-    display: flex;
-    justify-content: space-around;
-    flex-direction: column;
-    \: 0;
-}
-
-.feature {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-weight: 700;
-    font-size: 20px;
+h3.hero-price-tag {
+    font-size: 25px;
+    font-weight: 400;
 }
 
 .section-3-btns {
@@ -162,42 +361,135 @@ a.btn-white {
 }
 
 .section-3 {
-    background: #340c71;
+    background: url(./images/tandjwithbg.png);
+    background-size: cover;
+    background-position: right bottom;
+    background-repeat: no-repeat;
+    min-height: 90vh;
 }
-
+.s3-ic-texts{
+    max-width: 800px;
+}
+.section-4{
+        background-image: url(./images/student-phone.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: left bottom;
+    min-height: 90vh;
+    border-bottom: 1px solid #16062b;
+}
 .section-4 .inner-container {
     text-align: right;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 10px;
-    background-image: url(./images/student.png);
-    background-repeat: no-repeat;
-    background-size: contain;
-}
-.section-5 {
-    background: #340c71;
-}
-.s5-d-one {
-    display: flex;
-    align-items: center;
-    gap: 50px;
-}
-img.s5-d-one-img {
-    max-height: 250px;
+
 }
 
-.s5-d-two {
-    display: flex;
-    align-items: center;
-    gap: 50px;
-}
 
-.s5-inner-texts {
-    display: flex;
+/* Reviews page */
+.rv-section-2{
+    padding: 20px;
+    padding-bottom: 70px;
+}
+.rv-section-2 .inner-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
     justify-content: center;
-    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* The Premium Testimonial Card */
+.testimonial-card {
+    position: relative;
+    background-color: #030006;
+    /* Deep dark background */
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 420px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    z-index: 1;
+}
+
+/* Hover Effect for Premium Feel */
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(108, 14, 179, 0.25);
+}
+
+/* Advanced CSS for the fading gradient border seen in the image */
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 24px;
+    padding: 1.5px;
+    /* Thickness of the border */
+    /* Gradient straight from top to bottom */
+    background: linear-gradient(to bottom, #c276f2 0%, rgba(194, 118, 242, 0.15) 60%, transparent 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Typography Styling */
+.testimonial-text {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.85);
+    /* Slightly muted white for readability */
+    line-height: 1.6;
+    margin-bottom: 35px;
+    letter-spacing: 0.2px;
+}
+
+.testimonial-author {
+    display: flex;
     flex-direction: column;
-    text-align: center;
-    gap: 36px;
+    gap: 4px;
+}
+
+.testimonial-name {
+    font-size: 20px;
+    color: #ffffff;
+    font-weight: 600;
+    /* Bolder for emphasis */
+    letter-spacing: 0.5px;
+}
+
+.testimonial-role {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 400;
+}
+.rv-section-1, .rv-section-3, .rv-section-4 {
+    padding: 20px;
+}
+.rv-section-4 .inner-container {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+@media (max-width:1200px) {
+    .rv-section-2 .inner-container{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width:600px) {
+    .rv-section-2 .inner-container{
+        grid-template-columns: 1fr;
+    }
+    .divider-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    padding: 20px 0px;
+    display: flex;
+}
 }

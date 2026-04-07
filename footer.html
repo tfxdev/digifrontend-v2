@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Footer Component</title>
+    <style>
+        /* Base setup for the preview environment */
+        body {
+            margin: 0;
+            background-color: #05020a; /* Deep aurora dark background */
+            font-family: 'Canva Sans', 'Inter', sans-serif; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; /* Pushes footer to bottom in preview */
+        }
+
+        /* ==========================================================================
+           ISOLATED FOOTER STYLES
+           ========================================================================== */
+        
+        .premium-footer {
+            --bg-color: rgba(12, 5, 25, 0.8);
+            --text-white: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --accent-pink: #FF26A5;
+            --accent-purple: #B026FF;
+            --accent-cyan: #26E5FF;
+            
+            position: relative;
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            padding: 80px 5% 30px 5%;
+            width: 100%;
+            box-sizing: border-box;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: auto;
+        }
+
+        .premium-footer * {
+            box-sizing: border-box;
+        }
+
+        /* --- Glowing Top Border --- */
+        .premium-footer::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-purple), var(--accent-cyan), transparent);
+            box-shadow: 0 1px 15px rgba(176, 38, 255, 0.6);
+            opacity: 0.8;
+        }
+
+        /* --- Ambient Background Glow --- */
+        .premium-footer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 60%; height: 200px;
+            background: radial-gradient(ellipse at top, rgba(176, 38, 255, 0.15), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .premium-footer .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 50px;
+        }
+
+        /* --- Column 1: Branding --- */
+        .premium-footer .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .premium-footer .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .premium-footer .footer-logo svg {
+            width: 40px; height: 40px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+        }
+
+        .premium-footer .logo-text {
+            font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #ffffff; text-transform: uppercase;
+        }
+        .premium-footer .logo-text span {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .premium-footer .brand-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+            max-width: 300px;
+        }
+
+        /* --- Social Icons --- */
+        .premium-footer .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .premium-footer .social-link {
+            display: flex; justify-content: center; align-items: center;
+            width: 38px; height: 38px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--text-white);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .premium-footer .social-link svg {
+            width: 16px; height: 16px; fill: currentColor;
+        }
+
+        .premium-footer .social-link:hover {
+            background: rgba(38, 229, 255, 0.15);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px rgba(38, 229, 255, 0.2);
+        }
+
+        /* --- Columns 2 & 3: Links --- */
+        .premium-footer .footer-col-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 25px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-white);
+        }
+
+        .premium-footer .footer-links {
+            list-style: none;
+            padding: 0; margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .premium-footer .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .premium-footer .footer-link::before {
+            content: '›';
+            font-size: 18px;
+            margin-right: 8px;
+            color: var(--accent-purple);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .premium-footer .footer-link:hover {
+            color: var(--accent-cyan);
+            transform: translateX(5px);
+        }
+
+        .premium-footer .footer-link:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- Column 4: Newsletter --- */
+        .premium-footer .newsletter-desc {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0 0 20px 0;
+        }
+
+        .premium-footer .newsletter-form {
+            position: relative;
+            display: flex;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .premium-footer .newsletter-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 14px 130px 14px 20px; /* Space for button */
+            color: var(--text-white);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .premium-footer .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .premium-footer .newsletter-input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 15px rgba(176, 38, 255, 0.3);
+        }
+
+        .premium-footer .newsletter-btn {
+            position: absolute;
+            right: 4px; top: 4px; bottom: 4px;
+            background: linear-gradient(135deg, var(--accent-purple) 0%, #600eb3 100%);
+            border: none;
+            border-radius: 26px;
+            padding: 0 20px;
+            color: var(--text-white);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(176, 38, 255, 0.3);
+        }
+
+        .premium-footer .newsletter-btn:hover {
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, #0e8eb3 100%);
+            box-shadow: 0 4px 15px rgba(38, 229, 255, 0.5);
+        }
+
+        /* --- Footer Bottom (Copyright) --- */
+        .premium-footer .footer-bottom {
+            max-width: 1200px;
+            margin: 60px auto 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .premium-footer .footer-bottom-links {
+            display: flex; gap: 20px;
+        }
+
+        .premium-footer .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .premium-footer .footer-bottom-links a:hover {
+            color: var(--text-white);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .premium-footer .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .premium-footer { padding: 60px 5% 25px 5%; }
+            .premium-footer .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .premium-footer .footer-brand { align-items: center; }
+            .premium-footer .brand-desc { max-width: 400px; }
+            .premium-footer .footer-link::before { display: none; /* Hide arrow on mobile center align */ }
+            .premium-footer .footer-link:hover { transform: translateY(-3px); }
+            .premium-footer .newsletter-form { margin: 0 auto; }
+            .premium-footer .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <footer class="premium-footer">
+        <div class="footer-container">
+            
+            <!-- Column 1: Branding -->
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">
+                    <!-- SVG Logo matching the header orb -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#26E5FF;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#B026FF;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M20 20 V80 H80 C90 80 95 70 95 60 C95 50 90 40 80 40 H50" fill="none" stroke="url(#footerGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M50 80 H85 M20 40 H80" fill="none" stroke="url(#footerGrad)" stroke-width="12" stroke-linecap="round"/>
+                    </svg>
+                    <div class="logo-text">DIGI<span>LANGUA</span></div>
+                </a>
+                <p class="brand-desc">
+                    The all-in-one digital library for language learners. Helping students read with confidence in Spanish, French, German, Italian & English.
+                </p>
+                
+                <div class="social-icons">
+                    <!-- Facebook -->
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <!-- Twitter / X -->
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-links-col">
+                <h4 class="footer-col-title">Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Our Digital Library</a></li>
+                    <li><a href="#" class="footer-link">How It Works</a></li>
+                    <li><a href="#" class="footer-link">Pricing Plans</a></li>
+                    <li><a href="#" class="footer-link">Meet the Authors</a></li>
+                    <li><a href="#" class="footer-link">Success Stories</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Resources -->
+            <div class="footer-links-col">
+                <h4 class="footer-col-title">Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Teacher Portal</a></li>
+                    <li><a href="#" class="footer-link">Student Login</a></li>
+                    <li><a href="#" class="footer-link">Help Center & FAQ</a></li>
+                    <li><a href="#" class="footer-link">Purchase Orders</a></li>
+                    <li><a href="#" class="footer-link">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Newsletter -->
+            <div class="footer-newsletter">
+                <h4 class="footer-col-title">Stay Updated</h4>
+                <p class="newsletter-desc">Subscribe to our newsletter for the latest book releases, teaching tips, and special offers.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="newsletter-btn">JOIN</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Copyright / Legal -->
+        <div class="footer-bottom">
+            <div class="copyright">
+                &copy; 2026 DigiLangua. All rights reserved.
+            </div>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

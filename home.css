@@ -1,0 +1,1221 @@
+/* ==========================================================================
+    ISOLATED READERS SECTION STYLES
+    ========================================================================== */
+
+.premium-readers-section {
+    --bg-color: transparent;
+    --text-white: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.85);
+    --accent-pink: #FF26A5;
+    --accent-purple: #B026FF;
+    --accent-cyan: #26E5FF;
+
+    position: relative;
+    background-color: var(--bg-color);
+    color: var(--text-white);
+    padding: 100px 5%;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.premium-readers-section * {
+    box-sizing: border-box;
+}
+
+/* --- Ambient Aurora Orbs (New Addition for Depth) --- */
+.premium-readers-section .aurora-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
+    animation: floatOrb 15s infinite alternate ease-in-out;
+}
+
+.premium-readers-section .orb-1 {
+    top: 20%;
+    left: -5%;
+    width: 450px;
+    height: 450px;
+    background: rgba(38, 229, 255, 0.25);
+}
+
+.premium-readers-section .orb-2 {
+    bottom: 5%;
+    right: 5%;
+    width: 550px;
+    height: 550px;
+    background: rgba(176, 38, 255, 0.25);
+    animation-delay: -5s;
+}
+
+@keyframes floatOrb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(40px, -30px) scale(1.15);
+    }
+}
+
+.premium-readers-section .readers-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    z-index: 1;
+}
+
+/* --- Section Header --- */
+.premium-readers-section .section-header {
+    max-width: 900px;
+    position: relative;
+    z-index: 2;
+}
+
+.premium-readers-section .section-title {
+    font-size: 42px;
+    /* Slightly larger for impact */
+    font-weight: 800;
+    margin: 0 0 15px 0;
+    line-height: 1.25;
+    color: var(--text-white);
+}
+
+.premium-readers-section .section-title span {
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 20px rgba(176, 38, 255, 0.4);
+    /* New subtle glow */
+}
+
+.premium-readers-section .section-subtitle {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* --- Main Grid Layout --- */
+.premium-readers-section .readers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    /* Tablet column vs Panel column */
+    gap: 50px;
+    align-items: center;
+}
+
+/* --- Left: Tablet Mockup --- */
+.premium-readers-section .tablet-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    /* Enhanced perspective */
+}
+
+.premium-readers-section .tablet-mockup {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 3 / 4.2;
+    background: linear-gradient(135deg, #222, #0a0a0a);
+    border-radius: 28px;
+    /* Slightly smoother corners */
+    padding: 14px;
+    /* Bezel */
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.9),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+        -15px 15px 40px rgba(38, 229, 255, 0.15);
+    /* Cyan ambient glow */
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease;
+}
+
+.premium-readers-section .tablet-mockup:hover {
+    transform: translateY(-12px) rotateY(6deg) rotateX(4deg);
+    box-shadow:
+        0 40px 70px rgba(0, 0, 0, 0.95),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+        -20px 20px 50px rgba(38, 229, 255, 0.25);
+}
+
+/* Tablet Camera Dot */
+.premium-readers-section .tablet-mockup::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: #111;
+    border-radius: 50%;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.premium-readers-section .tablet-screen {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* New Realistic Glass Glare */
+.premium-readers-section .tablet-screen::after,
+.premium-readers-section .laptop-screen::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 45%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.premium-readers-section .tablet-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 3s ease;
+    /* Slow zoom on hover */
+}
+
+.premium-readers-section .tablet-mockup:hover .tablet-screen img {
+    transform: scale(1.05);
+}
+
+/* --- Right: Glass Content Panel --- */
+.premium-readers-section .content-panel {
+    background: rgba(15, 6, 30, 0.55);
+    /* Slightly darker for better contrast */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    padding: 55px;
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -10px 30px rgba(176, 38, 255, 0.1);
+    /* Inner purple glow */
+    position: relative;
+    z-index: 2;
+}
+
+/* Features List */
+.premium-readers-section .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 45px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.premium-readers-section .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-white);
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+}
+
+/* Custom Glowing Orb Icon */
+.premium-readers-section .feature-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: radial-gradient(circle at top left, rgba(38, 229, 255, 0.15), rgba(176, 38, 255, 0.25));
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(38, 229, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.premium-readers-section .feature-item:hover .feature-icon-wrapper {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(38, 229, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.premium-readers-section .feature-icon-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: conic-gradient(from 0deg, transparent, var(--accent-cyan), var(--accent-purple), transparent);
+    animation: spin 5s linear infinite;
+    /* Slowed down slightly for elegance */
+    opacity: 0.6;
+}
+
+.premium-readers-section .feature-icon-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: #0d041a;
+    /* Dark core */
+    border-radius: 50%;
+}
+
+.premium-readers-section .feature-icon-wrapper svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: url(#iconGrad);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Premium CTA Button */
+.premium-readers-section .btn-premium {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #6c0eb3 0%, #3a0066 100%);
+    border: 1px solid rgba(168, 92, 240, 0.5);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    padding: 14px 40px;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.4;
+    box-shadow: 0 10px 30px rgba(75, 0, 110, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    width: fit-content;
+}
+
+.premium-readers-section .btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transform: skewX(-20deg);
+    transition: 0.6s;
+}
+
+.premium-readers-section .btn-premium:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(108, 14, 179, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.8);
+    background: linear-gradient(135deg, #7c15c9 0%, #4a0082 100%);
+}
+
+.premium-readers-section .btn-premium:hover::before {
+    left: 150%;
+}
+
+/* --- Floating Laptop Mockup (Overlapping right edge) --- */
+.premium-readers-section .laptop-mockup-wrapper {
+    position: absolute;
+    bottom: -70px;
+    right: -70px;
+    width: 360px;
+    /* Slightly larger */
+    z-index: 3;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.premium-readers-section .content-panel:hover .laptop-mockup-wrapper {
+    transform: translateY(-12px) scale(1.03);
+}
+
+.premium-readers-section .laptop-screen {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #000;
+    border: 8px solid #1a1a1a;
+    border-bottom: 12px solid #1a1a1a;
+    border-radius: 12px 12px 0 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+.premium-readers-section .laptop-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.premium-readers-section .laptop-base {
+    width: 112%;
+    height: 16px;
+    background: linear-gradient(to bottom, #a9a9a9 0%, #444 100%);
+    border-radius: 0 0 16px 16px;
+    margin-left: -6%;
+    position: relative;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Laptop Trackpad indent */
+.premium-readers-section .laptop-base::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20%;
+    height: 6px;
+    background: #555;
+    border-radius: 0 0 6px 6px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1100px) {
+    .premium-readers-section .laptop-mockup-wrapper {
+        width: 280px;
+        right: -30px;
+        bottom: -50px;
+    }
+}
+
+@media (max-width: 900px) {
+    .premium-readers-section .section-title {
+        font-size: 34px;
+    }
+
+    .premium-readers-section .section-subtitle {
+        font-size: 20px;
+    }
+
+    .premium-readers-section .readers-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .premium-readers-section .tablet-mockup {
+        max-width: 400px;
+    }
+
+    /* On mobile, stack the laptop neatly inside/below the panel instead of breaking out */
+    .premium-readers-section .laptop-mockup-wrapper {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin: 40px auto 0 auto;
+        width: 85%;
+        max-width: 380px;
+    }
+
+    .premium-readers-section .content-panel {
+        padding: 45px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .premium-readers-section .feature-item {
+        text-align: left;
+        /* Keep features left aligned for readability */
+    }
+}
+
+@media (max-width: 600px) {
+    .premium-readers-section {
+        padding: 60px 5%;
+    }
+
+    .premium-readers-section .section-title {
+        font-size: 28px;
+    }
+
+    .premium-readers-section .section-subtitle {
+        font-size: 16px;
+    }
+
+    .premium-readers-section .feature-item {
+        font-size: 15px;
+        gap: 15px;
+    }
+
+    .premium-readers-section .feature-icon-wrapper {
+        width: 40px;
+        height: 40px;
+    }
+
+    .premium-readers-section .feature-icon-wrapper svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .premium-readers-section .laptop-mockup-wrapper {
+        width: 100%;
+    }
+
+    .premium-readers-section .content-panel {
+        padding: 35px 20px;
+    }
+}
+
+
+/* ==========================================================================
+           BENTO BOX FEATURES SECTION STYLES
+           ========================================================================== */
+
+.aurora-bento-section {
+    --bg-color: transparent;
+    --text-white: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.75);
+    --accent-pink: #FF26A5;
+    --accent-purple: #B026FF;
+    --accent-cyan: #26E5FF;
+    position: relative;
+    background-color: var(--bg-color);
+    color: var(--text-white);
+    padding: 100px 5%;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.aurora-bento-section * {
+    box-sizing: border-box;
+}
+
+/* --- Ambient Aurora Orbs --- */
+.aurora-bento-section .aurora-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.25;
+    z-index: 0;
+    pointer-events: none;
+    animation: floatOrb 20s infinite alternate ease-in-out;
+}
+
+.aurora-bento-section .orb-1 {
+    top: 10%;
+    left: -5%;
+    width: 450px;
+    height: 450px;
+    background: var(--accent-purple);
+}
+
+.aurora-bento-section .orb-2 {
+    bottom: 10%;
+    right: -5%;
+    width: 550px;
+    height: 550px;
+    background: var(--accent-cyan);
+    animation-delay: -10s;
+}
+
+@keyframes floatOrb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(40px, -40px) scale(1.05);
+    }
+}
+
+.aurora-bento-section .bento-container {
+    max-width: 1200px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Two equal columns */
+    gap: 40px;
+    z-index: 1;
+}
+
+/* --- Bento Card Base Styles --- */
+.aurora-bento-section .bento-card {
+    background: rgba(20, 8, 40, 0.5);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -10px 30px rgba(176, 38, 255, 0.05);
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease;
+    position: relative;
+}
+
+.aurora-bento-section .bento-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 35px 60px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        inset 0 -10px 40px rgba(176, 38, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Card Content --- */
+.aurora-bento-section .card-content {
+    padding: 45px 45px 0 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.aurora-bento-section .card-title {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0;
+    color: var(--text-white);
+    letter-spacing: -0.5px;
+}
+
+.aurora-bento-section .card-title span.highlight {
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.aurora-bento-section .card-title span.highlight-pink {
+    background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.aurora-bento-section .card-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* --- Card Graphics --- */
+.aurora-bento-section .card-graphic {
+    margin-top: auto;
+    /* Pushes graphics to the bottom */
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    position: relative;
+}
+
+/* Monitor SVG */
+.aurora-bento-section .monitor-wrapper {
+    padding: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.aurora-bento-section .monitor-svg {
+    width: 100%;
+    max-width: 350px;
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 20px rgba(38, 229, 255, 0.15));
+    transition: transform 0.5s ease;
+}
+
+.aurora-bento-section .bento-card:hover .monitor-svg {
+    transform: scale(1.03);
+}
+
+/* Phone Image */
+.aurora-bento-section .phone-image {
+    width: 100%;
+    max-width: 280px;
+    object-fit: contain;
+    margin-bottom: -10px;
+    /* Snaps image to bottom edge cleanly */
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.7));
+    transition: transform 0.5s ease;
+    z-index: 2;
+}
+
+.aurora-bento-section .bento-card:hover .phone-image {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* Glow behind phone */
+.aurora-bento-section .card-graphic::before {
+    content: '';
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(176, 38, 255, 0.3) 0%, transparent 70%);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5;
+    transition: opacity 0.5s ease;
+}
+
+.aurora-bento-section .bento-card:hover .card-graphic::before {
+    opacity: 1;
+}
+
+/* --- Dark Neon Glow Button --- */
+.aurora-bento-section .btn-wrapper {
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.aurora-bento-section .btn-dark-glow {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(20, 5, 40, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 14px 35px;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 38, 165, 0.3);
+    border: 1px solid rgba(255, 38, 165, 0.5);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    width: fit-content;
+}
+
+.aurora-bento-section .btn-dark-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 38, 165, 0.3), transparent);
+    transform: skewX(-20deg);
+    transition: 0.6s;
+}
+
+.aurora-bento-section .btn-dark-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 38, 165, 0.6);
+    border-color: var(--accent-pink);
+    background: rgba(40, 10, 70, 0.9);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.aurora-bento-section .btn-dark-glow:hover::before {
+    left: 150%;
+}
+
+.section-5-monitor-image {
+    max-height: 300px;
+}
+
+.s-5-student-holding-phone-img {
+    max-height: 474px;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .aurora-bento-section .card-content {
+        padding: 35px 35px 0 35px;
+    }
+
+    .aurora-bento-section .card-title {
+        font-size: 28px;
+    }
+
+    .aurora-bento-section .bento-container {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 900px) {
+    .aurora-bento-section {
+        padding: 80px 5%;
+    }
+
+    .aurora-bento-section .bento-container {
+        grid-template-columns: 1fr;
+        /* Stack cards on tablet/mobile */
+        gap: 40px;
+        max-width: 600px;
+    }
+
+    .aurora-bento-section .card-title {
+        font-size: 32px;
+    }
+
+    /* Center align text on mobile */
+    .aurora-bento-section .card-content {
+        align-items: center;
+        text-align: center;
+    }
+
+    .aurora-bento-section .card-desc {
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .aurora-bento-section .card-title {
+        font-size: 23px;
+        line-height: 1.3;
+    }
+
+    .aurora-bento-section .card-desc {
+        font-size: 15px;
+    }
+
+    .aurora-bento-section .card-content {
+        padding: 30px 25px 0 25px;
+    }
+
+    .aurora-bento-section .monitor-wrapper {
+        padding: 30px;
+    }
+}
+
+
+/* ==========================================================================
+           PERFECT READERS SECTION STYLES
+           ========================================================================== */
+
+.perfect-readers-section {
+    background-color: #030006;
+    color: #ffffff;
+    padding: 100px 5%;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.perfect-readers-section * {
+    box-sizing: border-box;
+}
+
+/* Subtle ambient glow behind the section */
+.perfect-readers-section::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(38, 229, 255, 0.05) 0%, transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.perfect-readers-section .readers-container {
+    max-width: 1150px;
+    width: 100%;
+    z-index: 1;
+}
+
+/* --- Section Header --- */
+.perfect-readers-section .section-header {
+    margin-bottom: 60px;
+    max-width: 800px;
+}
+
+.perfect-readers-section .section-title {
+    font-size: 42px;
+    font-weight: 800;
+    margin: 0 0 15px 0;
+    line-height: 1.25;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+/* Gradient text matching the image (Cyan -> Purple -> Pink) */
+.perfect-readers-section .section-title span.gradient-text {
+    background: linear-gradient(90deg, #26E5FF 0%, #B026FF 50%, #FF26A5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 15px rgba(176, 38, 255, 0.2);
+}
+
+.perfect-readers-section .section-subtitle {
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    font-weight: 400;
+}
+
+/* --- Main Layout Grid --- */
+.perfect-readers-section .readers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    /* Tablet column vs Features box column */
+    gap: 60px;
+    align-items: center;
+}
+
+/* --- Left: Tablet Image --- */
+.perfect-readers-section .tablet-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Soft cyan/green glow behind tablet */
+.perfect-readers-section .tablet-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(circle, rgba(38, 229, 255, 0.15) 0%, transparent 60%);
+    z-index: -1;
+    pointer-events: none;
+    transition: all 0.5s ease;
+}
+
+.perfect-readers-section .tablet-image {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.8));
+    transition: transform 0.5s ease;
+}
+
+.perfect-readers-section .tablet-wrapper:hover .tablet-image {
+    transform: translateY(-8px) scale(1.02);
+}
+
+/* --- Right: Features Box with Gradient Border --- */
+.perfect-readers-section .features-box-wrapper {
+    position: relative;
+    padding-bottom: 50px;
+    /* Space for the overlapping laptop */
+}
+
+.perfect-readers-section .features-box {
+    position: relative;
+    background-color: #0b0314;
+    /* Deep, dark purple/black */
+    border-radius: 24px;
+    padding: 50px 50px 60px 50px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    z-index: 1;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.perfect-readers-section .features-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 60px rgba(176, 38, 255, 0.15);
+}
+
+/* Exact fading gradient mask border from the testimonial card */
+.perfect-readers-section .features-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 24px;
+    padding: 1.5px;
+    /* Border thickness */
+    /* Gradient straight from top to bottom left */
+    background: linear-gradient(135deg, #c276f2 0%, rgba(194, 118, 242, 0.15) 60%, transparent 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Feature List Items */
+.perfect-readers-section .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    margin-bottom: 40px;
+}
+
+.perfect-readers-section .feature-item {
+    display: flex;
+    align-items: flex-start;
+    /* Align to top for multiline text */
+    gap: 20px;
+}
+
+/* Glowing Checkmark Circle Icon */
+.perfect-readers-section .icon-wrapper {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(176, 38, 255, 0.05);
+    border: 1px solid rgba(176, 38, 255, 0.5);
+    box-shadow: 0 0 15px rgba(176, 38, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    color: #c276f2;
+    /* Light purple matching border */
+    transition: all 0.3s ease;
+}
+
+.perfect-readers-section .feature-item:hover .icon-wrapper {
+    background: rgba(176, 38, 255, 0.15);
+    border-color: #c276f2;
+    box-shadow: 0 0 20px rgba(176, 38, 255, 0.5);
+    transform: scale(1.1);
+}
+
+.perfect-readers-section .icon-wrapper svg {
+    width: 16px;
+    height: 16px;
+}
+
+.perfect-readers-section .feature-text {
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: 600;
+    line-height: 1.5;
+    padding-top: 4px;
+    /* Optically centers text with the icon */
+}
+
+/* Overlapping Laptop Graphic */
+.perfect-readers-section .laptop-image {
+    position: absolute;
+    bottom: -30px;
+    /* Bleeds out of the bottom */
+    right: -60px;
+    /* Bleeds out of the right side */
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.8));
+    z-index: 2;
+    transition: transform 0.5s ease;
+}
+
+.perfect-readers-section .features-box-wrapper:hover .laptop-image {
+    transform: translateY(-6px) scale(1.02);
+}
+
+/* Button Styling inside Box */
+.perfect-readers-section .btn-purple-glow {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #a611c9 0%, #54028f 100%);
+    border-radius: 50px;
+    padding: 14px 35px;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(194, 118, 242, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+    width: fit-content;
+    z-index: 2;
+    /* Keep above laptop just in case of overlap */
+}
+
+.perfect-readers-section .btn-purple-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.perfect-readers-section .btn-purple-glow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(108, 14, 179, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #b817de 0%, #6603ad 100%);
+}
+
+.perfect-readers-section .btn-purple-glow:hover::before {
+    left: 150%;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .perfect-readers-section .section-title {
+        font-size: 38px;
+    }
+
+    .perfect-readers-section .readers-grid {
+        gap: 40px;
+    }
+
+    .perfect-readers-section .laptop-image {
+        right: -30px;
+        max-width: 360px;
+    }
+
+    .perfect-readers-section .features-box {
+        padding: 40px 35px 50px 35px;
+    }
+}
+
+@media (max-width: 900px) {
+    .perfect-readers-section {
+        padding: 80px 5%;
+    }
+
+    .perfect-readers-section .section-header {
+        text-align: center;
+        margin: 0 auto 50px auto;
+    }
+
+    .perfect-readers-section .readers-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .perfect-readers-section .tablet-image {
+        max-width: 320px;
+    }
+
+    /* On smaller screens, contain the laptop inside or push it below */
+    .perfect-readers-section .laptop-image {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin-top: 30px;
+        margin-bottom: -120px;
+        /* Bleeds out bottom of grid */
+        display: block;
+        margin-left: auto;
+    }
+
+    .perfect-readers-section .features-box {
+        padding: 40px;
+    }
+
+    .perfect-readers-section .features-box-wrapper {
+        padding-bottom: 80px;
+    }
+}
+
+@media (max-width: 600px) {
+    .perfect-readers-section .section-title {
+        font-size: 32px;
+    }
+
+    .perfect-readers-section .section-subtitle {
+        font-size: 16px;
+    }
+
+    .perfect-readers-section .features-box {
+        padding: 30px 25px;
+    }
+
+    .perfect-readers-section .feature-text {
+        font-size: 15px;
+    }
+
+    .perfect-readers-section .laptop-image {
+        margin-bottom: -80px;
+    }
+}
+
+
+
+@media (max-width: 600px) {
+    h1.main-heading-text {
+        margin-top: 0;
+        margin-bottom: 0;
+        font-size: 30px;
+        line-height: 1.2;
+        font-weight: 500;
+    }
+
+    .hero-button-div,
+    .section-3-btns {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+h2 {font-size: 30px;line-height: 1.2;}
+.section-3 {padding: 20px 5%;min-height: 60vh;}
+.section-4{
+    padding: 0 5%;
+    min-height: 60vh;
+}
+
+img.hero-logo-image {
+    max-height: 253px;
+    margin-bottom: -49px;
+}
+.hero-price-tag{
+    font-size: 20px !important;
+}
+.section-5-monitor-image {
+    max-height: 201px;
+}
+.perfect-readers-section .feature-list {gap: 7px;}
+}

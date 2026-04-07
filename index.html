@@ -1,115 +1,379 @@
 <html>
 
 <head>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet">
+    <link href="footer.css" rel="stylesheet">
+    <link href="header.css" rel="stylesheet">
+    <link href="home.css" rel="stylesheet">
 </head>
 
 <body>
-    <div class="fixed-header-menu">
-        <a href="#">Student Login
-            <div>
-                <a href="#">Teacher Login</a>
-            </div>
+    <!-- Premium Header Component -->
+    <header class="premium-header" id="mainHeader">
+
+        <!-- Branding (Matching Footer) -->
+        <a href="#" class="header-logo" id="headerLogo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#26E5FF;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#B026FF;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M20 20 V80 H80 C90 80 95 70 95 60 C95 50 90 40 80 40 H50" fill="none" stroke="url(#headerGrad)"
+                    stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M50 80 H85 M20 40 H80" fill="none" stroke="url(#headerGrad)" stroke-width="12"
+                    stroke-linecap="round" />
+            </svg>
+            <div class="logo-text">DIGI<span>LANGUA</span></div>
         </a>
-    </div>
+
+        <div class="header-actions">
+            <!-- Dropdown Sign In Button -->
+            <div class="dropdown-container" id="loginDropdown">
+                <a href="#" class="sign-in-btn" id="loginToggleBtn">
+                    <span class="btn-text"><span class="hide-mobile">STUDENT </span>SIGN IN</span>
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item">TEACHER LOGIN</a>
+                    <a href="#" class="dropdown-item">STUDENT LOGIN</a>
+                </div>
+            </div>
+
+            <!-- Hamburger Button (Visible on all sizes) -->
+            <div class="hamburger-btn" id="hamburgerBtn">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Off-Canvas Menu & Overlay -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <nav class="side-menu" id="sideMenu">
+        <!-- Sidebar Custom Big Logo -->
+        <a href="#" class="sidebar-logo">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="sidebarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#26E5FF;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#B026FF;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M20 20 V80 H80 C90 80 95 70 95 60 C95 50 90 40 80 40 H50" fill="none"
+                    stroke="url(#sidebarGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M50 80 H85 M20 40 H80" fill="none" stroke="url(#sidebarGrad)" stroke-width="12"
+                    stroke-linecap="round" />
+            </svg>
+            <div class="logo-text">DIGI<span>LANGUA</span></div>
+        </a>
+
+        <a href="./index.html" class="side-menu-link">Home</a>
+        <a href="./about.html" class="side-menu-link">About Us</a>
+        <a href="./pricing.html" class="side-menu-link">Pricing Plans</a>
+        <a href="./reviews.html" class="side-menu-link">Reviews</a>
+        <a href="#" class="side-menu-link">Register for a free Trial</a>
+    </nav>
+
     <div class="hero-secton">
         <div class="hero-overlay"></div>
         <div class="hero-main">
-            <img src="./images/Screenshot from 2026-04-04 19-25-50.png">
-            <h2>Spanish, French, German, Italian & English <br />
+            <img src="./images/logo.png" class="hero-logo-image">
+            <h1 class="main-heading-text">Spanish, French, German, Italian & English <br />
                 All-in-one Digital library
-            </h2>
+            </h1>
             <div class="hero-button-div">
-                <a class="button a7-day-button">7 Day Free Trial</a>
+                <!-- Component HTML -->
+                <a class="btn">7 day free trial</a>
+
                 <span>OR</span>
-                <a class="button">Buy Now</a>
+                <a class="btn">Buy Now</a>
             </div>
-            <h3>
+            <h3 class="hero-price-tag">
                 $19.99/month or $119/year
             </h3>
         </div>
 
     </div>
     <div class="section-2">
-        <div class="inner-container">
-            <h2><span class="DigitalOne1">Digital Comprehensible Readers </span>for Language Learners</h2>
-            <h3>Help Students Read with Confidence in English, French, German, Italian, and Spanish.</h3>
-            <div class="section-2-desc">
-                <img src="./images/Screenshot from 2026-04-04 19-26-00.png" alt="" class="section-2-tab">
-                <div class="features-list">
-                    <div class="feature">
-                        <img src="./images/Screenshot from 2026-04-05 12-06-28.png" alt="">
-                        Perfect for ELL, ESL, world language classes, and home
+        <section class="perfect-readers-section">
+            <div class="readers-container">
+
+                <!-- Section Header -->
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="gradient-text">Digital Comprehensible Readers</span> for<br>Language Learners
+                    </h2>
+                    <p class="section-subtitle">Help Students Read with Confidence in English, French, German, Italian,
+                        and Spanish.</p>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="readers-grid">
+
+                    <!-- Left: Tablet Mockup -->
+                    <div class="tablet-wrapper">
+                        <!-- Replace src with your actual tablet image -->
+                        <img src="./images/Screenshot from 2026-04-04 19-26-00.png" alt="Tablet Library View"
+                            class="tablet-image">
                     </div>
-                    <div class="feature">
-                        <img src="./images/Screenshot from 2026-04-05 12-06-28.png" alt="">
-                        One account = access to the entire library for you and your students
+
+                    <!-- Right: Features Box -->
+                    <div class="features-box-wrapper">
+                        <div class="features-box">
+
+                            <div class="feature-list">
+                                <!-- Feature 1 -->
+                                <div class="feature-item">
+                                    <div class="icon-wrapper">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 13l4 4L19 7" fill="none" stroke="currentColor"
+                                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                    <div class="feature-text">Perfect for ELL, ESL, world language classes, and home
+                                    </div>
+                                </div>
+
+                                <!-- Feature 2 -->
+                                <div class="feature-item">
+                                    <div class="icon-wrapper">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 13l4 4L19 7" fill="none" stroke="currentColor"
+                                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                    <div class="feature-text">One account = access to the entire library for you and
+                                        your students</div>
+                                </div>
+
+                                <!-- Feature 3 -->
+                                <div class="feature-item">
+                                    <div class="icon-wrapper">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M5 13l4 4L19 7" fill="none" stroke="currentColor"
+                                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                    <div class="feature-text">Works on any device!</div>
+                                </div>
+                            </div>
+
+                            <a class="btn">7 day free trial</a>
+
+                            <!-- Floating Laptop Image overlapping bottom right -->
+                            <!-- Replace src with your actual laptop image -->
+                            <img src="./images/Screenshot from 2026-04-04 19-26-07.png" alt="Laptop Library View"
+                                class="laptop-image">
+
+                        </div>
                     </div>
-                    <div class="feature">
-                        <img src="./images/Screenshot from 2026-04-05 12-06-28.png" alt="">
-                        Works on any device!
-                    </div>
-                    <div>
-                        <a class="button a7-day-button">7 Day Free Trial</a>
-                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="section-3 h-75vh flex-jc-center">
+        <div class="inner-container p-tb-50px">
+            <div class="s3-ic-texts">
+                <!-- Component HTML: Left Aligned Divider -->
+                <div class="divider-wrapper align-left">
+                    <div class="animated-line-left"></div>
+                </div>
+                <h2>
+                    Books Written By World Language Teachers
+                </h2>
+                <p>
+                    Theresa Marrama & Jennifer Degenhardt are both world language teachers who use their stories with
+                    their
+                    very
+                    own students!
+                </p>
+                <div class="section-3-btns">
+                    <a class="btn">7 day free trial</a>
+                    <a class="btn btn-white">About Us</a>
                 </div>
             </div>
         </div>
     </div>
-    <div class="section-3 h-75vh flex-jc-center">
+    <div class="section-4 flex-jc-center">
         <div class="inner-container p-tb-50px">
-            <img src="" alt="animated border">
-            <h2>
-                Books Written By World Language Teachers
-            </h2>
-            <p>
-                Theresa Marrama & Jennifer Degenhardt are both world language teachers who use their stories with their
-                very
-                own students!
-            </p>
-            <div class="section-3-btns">
-                <a class="button a7-day-button btn-white">7 day free trial</a>
-                <a class="button btn-white">About Us</a>
+            <!-- Component HTML: Right Aligned Divider -->
+            <div class="divider-wrapper align-right">
+                <div class="animated-line-right"></div>
             </div>
-        </div>
-    </div>
-    <div class="section-4 h-75vh flex-jc-center">
-        <div class="inner-container p-tb-50px">
-            <img src="" alt="Animated border">
-            <h2>
-                Hear it! Learn it! Love it!
-            </h2>
+
+            <h2 class="hilili">Hear it! Learn it! Love it!</h2>
             <p>
                 Native speakers bring every story to life, with adjustable speed for every learner.
             </p>
             <img src="./images/Screenshot from 2026-04-04 19-26-16.png">
-            <a href="" class="button">7 Day Free Trial</a>
+            <a href="" class="btn">7 Day Free Trial</a>
         </div>
     </div>
     <div class="section-5 h-75vh flex-jc-center">
-        <div class="inner-container p-tb-50px">
-            <div class="s5-d-one">
-                <div>
-                    <h2>Auto Grade the things andf asquixd s fand I would</h2>
-                    <p>
-                        Teachers andsfs safd sadf asdf sdvsadf sdafawerwe sd sadf asdf asdf sadf
-                    </p>
-                    <p>
-                        Teacherssdfs adfsad fasdfjksan gdkjhbdahadkfghlaksjdghlkajds ghlkjasdhg lkjashlkjsahlkjc
-                    </p>
+        <div class="">
+            <section class="aurora-bento-section">
+
+                <!-- Ambient Background Orbs -->
+                <div class="aurora-orb orb-1"></div>
+                <div class="aurora-orb orb-2"></div>
+
+                <div class="bento-container">
+
+                    <!-- Card 1: Quizzes & Monitor -->
+                    <div class="bento-card card-monitor">
+                        <div class="card-content">
+                            <h2 class="card-title">Auto Grade the things and<br><span class="highlight">track student
+                                    reading time</span></h2>
+                            <p class="card-desc">Teachers have the freedom to create auto-graded multiple-choice or
+                                true/false questions.</p>
+                            <p class="card-desc">Students can request another attempt, and you stay securely in control
+                                of their progress.</p>
+                        </div>
+
+                        <div class="card-graphic">
+                            <div class="monitor-wrapper">
+                                <!-- Upgraded Crisp SVG -->
+                                <img src="./images/monitor.png" class="section-5-monitor-image">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Student Login Phone -->
+                    <div class="bento-card card-phone">
+                        <div class="card-content">
+                            <h2 class="card-title">Student login with a code,<br><span class="highlight-pink">no email
+                                    is required.</span></h2>
+
+                            <div class="btn-wrapper">
+                                <a href="#" class="btn-dark-glow">
+                                    7 DAY FREE TRIAL
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="card-graphic">
+                            <!-- Actual image placeholder for your cropped phone photo -->
+                            <img src="./images/student-holding-phone-login-page.png"
+                                class="s-5-student-holding-phone-img">
+                        </div>
+                    </div>
+
                 </div>
-                <img src="./images/monitor.png" alt="Image of Laptop Icon" class="s5-d-one-img">
-            </div>
-            <div class="s5-d-two">
-                <img src="./images/student-holding-phone-login-page.png" alt="Image of Student holding mobile and login page">
-                <div class="s5-inner-texts">
-                    <h2 class="s5-two-h2">Student login with a code, no email is required</h2>
-                    <a class="button a7-day-button btn-white">7 day free trial</a>
+            </section>
+        </div>
+    </div>
+    <footer class="premium-footer">
+        <div class="footer-container">
+
+            <!-- Column 1: Branding -->
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">
+                    <!-- SVG Logo matching the header orb -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#26E5FF;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#B026FF;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M20 20 V80 H80 C90 80 95 70 95 60 C95 50 90 40 80 40 H50" fill="none"
+                            stroke="url(#footerGrad)" stroke-width="12" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M50 80 H85 M20 40 H80" fill="none" stroke="url(#footerGrad)" stroke-width="12"
+                            stroke-linecap="round" />
+                    </svg>
+                    <div class="logo-text">DIGI<span>LANGUA</span></div>
+                </a>
+                <p class="brand-desc">
+                    The all-in-one digital library for language learners. Helping students read with confidence in
+                    Spanish, French, German, Italian & English.
+                </p>
+
+                <div class="social-icons">
+                    <!-- Facebook -->
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <!-- Twitter / X -->
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z">
+                            </path>
+                        </svg>
+                    </a>
                 </div>
             </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-links-col">
+                <h4 class="footer-col-title">Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Our Digital Library</a></li>
+                    <li><a href="#" class="footer-link">How It Works</a></li>
+                    <li><a href="#" class="footer-link">Pricing Plans</a></li>
+                    <li><a href="#" class="footer-link">Meet the Authors</a></li>
+                    <li><a href="#" class="footer-link">Success Stories</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Resources -->
+            <div class="footer-links-col">
+                <h4 class="footer-col-title">Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Teacher Portal</a></li>
+                    <li><a href="#" class="footer-link">Student Login</a></li>
+                    <li><a href="#" class="footer-link">Help Center & FAQ</a></li>
+                    <li><a href="#" class="footer-link">Purchase Orders</a></li>
+                    <li><a href="#" class="footer-link">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Newsletter -->
+            <div class="footer-newsletter">
+                <h4 class="footer-col-title">Stay Updated</h4>
+                <p class="newsletter-desc">Subscribe to our newsletter for the latest book releases, teaching tips, and
+                    special offers.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="newsletter-btn">JOIN</button>
+                </form>
+            </div>
+
         </div>
 
-    </div>
+        <!-- Copyright / Legal -->
+        <div class="footer-bottom">
+            <div class="copyright">
+                &copy; 2026 DigiLangua. All rights reserved.
+            </div>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
 </body>
 
 </html>
